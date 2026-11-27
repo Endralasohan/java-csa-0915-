@@ -1,50 +1,7 @@
-# Assignment 3 (CO3) - Exception Handling, Multithreading and Concurrency
+# Task 04 - Event-Handling Forensics
 
-**E.Sohan - 192325101 - CSA09 Programming in Java**
+The broken handler typically uses the wrong method name/signature (for example `mouseClick` instead of `mouseClicked`) or never registers the listener. The counter may update a local variable instead of the label or mutate Swing outside the EDT. Drawing directly with `getGraphics()` is temporary: repaint after minimise/restore clears it because no model state can reconstruct the picture.
 
-Full write-up with every measurement: **[REPORT.md](REPORT.md)**
+The repair registers a `MouseAdapter`, uses `@Override mouseClicked`, stores every `Point`, updates the label, and calls `repaint()`. `paintComponent()` first calls `super` and redraws the entire point list. `@Override` makes a misspelled listener method a compile-time error instead of a silent unused method.
 
-## Contents
-
-| Folder | Question | Marks | What is in it |
-|---|---|---|---|
-| `Q1/` | Handling Failure in a Bank ATM Simulation | 6 | `AtmSimulation.java`, `ExceptionCost.java`, `compile_errors/` (three real `javac` errors) |
-| `Q2/` | User-Defined Exceptions and Propagation | - | `StorageDemo.java` (Complete the Code) |
-| `Q3/` | Resource Safety, Debugging and Robust Code | 7 | `SalesReport.java` (three versions), `debug/` (`jdb` transcript, descriptor-limit reproduction) |
-| `Q4/` | Thread Creation and the Thread Life Cycle | 7 | `ScannerStations.java`, `StationExperiments.java`, `DaemonDemo.java`, `ThreadsVsPool.java` |
-| `Q5/` | Race Conditions in a Cinema Seat-Booking System | 6 | `SeatBooking.java`, `unsynchronized/`, `RaceAnalysis.java` |
-| `Q6/` | Deadlock and Inter-Thread Communication | 7 | `TokenCounter.java`, `if_version/` (the `if`-vs-`while` stress harness) |
-| `Q7/` | A Concurrent, Fault-Tolerant Processor | 10 | `ResultProcessor.java`, `ProcessorRunner.java` |
-| `lib/bench/` | - | - | the shared measurement harness, carried over from Assignment 2 |
-| `data/` | - | - | raw per-run timings (CSV) for every timed experiment |
-| `charts/` | - | - | the three charts used in the report |
-
-## Building and running
-
-```bash
-javac -d lib/out lib/bench/Bench.java                 # the harness first
-javac -d Q1 Q1/AtmSimulation.java && java -cp Q1 AtmSimulation
-```
-
-Every question's full command line is listed at the top of `REPORT.md`. Each
-program's console output is committed beside its source as a `.txt` file, so
-every number in the report can be traced to the run that produced it.
-
-## Three findings worth reading first
-
-1. **Q5** - the unsynchronised seat booking printed the correct answer in
-   **10 of 10 runs**. With a starting gate and a widened check-to-act window it
-   **oversold in 9 of 40 trials**, worst case 18 seats sold for a 10-seat
-   screen. The defect never changed; only the chance of observing it did.
-
-2. **Q6** - replacing `while` with `if` around `wait()` passed **12 of 12**
-   runs at the supplied workload. Under a slow producer and six consumers it
-   produced **25 wrong sums out of 25**, with a buffer `count` reaching -238.
-
-3. **Q1** - an exception costs the same as an `if` when it is never thrown, and
-   **about 1,000x more** when it is always thrown. About **98% of that cost is
-   capturing the stack trace**, not the `throw`.
-
-## Requirements
-
-JDK 21 or later. No external dependencies.
+With p points, storing Points uses `O(p)` memory and repaint is `O(p)`. An off-screen `BufferedImage` uses `O(width x height)` memory, makes each dot update `O(1)`, and repaint copies pixels; it is better for thousands of strokes but must be recreated/rescaled carefully. The evidence images show five points before minimise and the same five after restore.
