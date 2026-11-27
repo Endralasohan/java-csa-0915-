@@ -1,138 +1,70 @@
-\# Campus Smart Parking System – Java Assignment 1
 
+# Java Assignment 2
+## Data Structures and Collections - Experimental Analysis
 
+### Student Details
+- Name: E.Sohan
+- Register Number: 192325101
+- Programming Language: Java
+- IDE: Visual Studio Code
+- Java Version: 25.0.5
 
-\## Project Overview
+### Assignment Overview
 
-This repository contains the implementation of a Campus Smart Parking System using Java. It demonstrates object-oriented programming concepts, parking-slot management, vehicle handling, fee calculation, validation, and system design.
+This repository contains seven Java programming
+and experimental analysis tasks.
 
+### Tasks
 
+| Task | Topic |
+|---|---|
+| Task01 | String and StringBuilder Benchmark |
+| Task02 | Music Playlist Collections |
+| Task03 | HashCode and Equals Contract |
+| Task04 | Pharmacy Inventory Maps |
+| Task05 | Generic Ranking Component |
+| Task06 | Hospital Emergency Triage |
+| Task07 | Diagnose, Redesign and Validate |
 
-\## Technologies Used
+### Technologies Used
+- Java
+- ArrayList
+- LinkedList
+- ArrayDeque
+- HashSet
+- HashMap
+- TreeMap
+- PriorityQueue
+- Comparator
+- Generics
+- StringBuilder
 
-\- Java 21
+### How to Compile and Run
 
-\- Object-Oriented Programming
+Open the project directory in VS Code.
 
-\- Arrays and Jagged Arrays
+Example for Task01:
 
-\- Inheritance and Polymorphism
+javac Task01\TicketBenchmark.java
 
-\- Encapsulation and Abstraction
+java Task01.TicketBenchmark
 
-\- Exception and input validation concepts
+Example for Task07:
 
+javac Task07\RedesignBenchmark.java
 
+java Task07.RedesignBenchmark
 
-\## Repository Structure
+### Experimental Evidence
 
-```text
+Each task contains:
+- Java source code
+- Experimental results
+- Output screenshots
+- Performance analysis
 
-192325101-ASSIGNMENT-1/
+### Final Conclusion
 
-├── TASK-1/
-
-├── TASK-2/
-
-├── TASK-3/
-
-├── TASK-4/
-
-├── TASK-5/
-
-├── TASK-6/
-
-├── TASK-7/
-
-├── TASK-8/
-
-├── TASK-9/
-
-├── TASK-10/
-
-├── TASK-11/
-
-├── TASK-12/
-
-├── UML/
-
-├── README.md
-
-└── Final\_Report.pdf
-
-```
-
-
-
-\## How to Compile and Run
-
-1\. Install Java Development Kit (JDK 21).
-
-2\. Open PowerShell or a terminal.
-
-3\. Navigate to the required task folder.
-
-4\. Compile the Java source file:
-
-&#x20;  ```powershell
-
-&#x20;  javac FileName.java
-
-&#x20;  ```
-
-5\. Run the program:
-
-&#x20;  ```powershell
-
-&#x20;  java ClassName
-
-&#x20;  ```
-
-
-
-Replace `FileName.java` and `ClassName` with the actual source filename and public class name for that task.
-
-
-
-\## Assignment Contents
-
-\- Tasks 1–12: Java implementation and design exercises.
-
-\- UML: Class diagram showing the system structure and relationships.
-
-\- Test evidence: Screenshots and test results for program execution.
-
-\- Final report: Design decisions, pseudocode, test tables, and complexity analysis.
-
-
-
-\## Final Design Challenge
-
-The final design extends the parking system to support:
-
-\- E-bikes with a flat parking fee.
-
-\- Delivery vans with time-dependent parking fees.
-
-\- One-day visitor passes.
-
-\- A five-floor parking facility with different floor capacities.
-
-
-
-\## Author
-
-\*\*Student Name:\*\* \[E.Sohan]  
-
-\*\*Register Number:\*\* \[192325101]  
-
-\*\*Course:\*\* Java Assignment 1  
-
-\*\*Institution:\*\* Saveetha School of Engineering
-
-
-
-\---
-
-
-
+This assignment investigates Java collections,
+data structures, performance, complexity,
+correctness and engineering design decisions.
